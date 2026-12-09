@@ -7,3 +7,9 @@ config.*.private.yaml
 # Existing local working copies in this repo.
 config copy.yaml
 config.optimized.yaml
+
+# OpenClash-generated runtime dumps and local configs.
+config.yaml
+Airport4.yaml
+installation.yaml
+openclash-full-*.yaml
