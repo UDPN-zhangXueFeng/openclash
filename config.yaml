@@ -93,9 +93,14 @@ tun:
   auto-redirect: true
   auto-detect-interface: true
 
+# 静态域名解析（webapp.bsnbase.top 公网 A 记录为内网地址 10.0.7.118，路由器 DNS 开启 rebind 保护时会丢弃）
+hosts:
+  webapp.bsnbase.top: 10.0.7.118
+
 # DNS模块
 dns:
   enable: true
+  use-hosts: true
   listen: 0.0.0.0:1053
   ipv6: false
   respect-rules: true
@@ -186,6 +191,7 @@ proxy-groups:
 # 规则匹配
 # 此规则部分没有做防泄露处理，因为弊严重大于利！
 rules:
+  - DOMAIN-KEYWORD,bsnbase,直连
   - RULE-SET,netease_domain,直连
   - DOMAIN-KEYWORD,netease,直连
   - DOMAIN-KEYWORD,163,直连
