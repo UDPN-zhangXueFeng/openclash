@@ -1,9 +1,9 @@
 # 自定义代理规则集
-# 引用位置：openclash-full-20261218-101521.yaml -> rules 中的 RULE-SET,proxylite_custom,🚀 默认代理
+# 引用位置：最新 openclash-full-*.yaml -> rules 中的 RULE-SET,proxylite_custom,🚀 默认代理
 # 说明：本文件内所有条目最终统一走「🚀 默认代理」策略，因此只写匹配条件，不要在行尾追加策略名。
-# 如需为某域名指定专用策略组（如 💹 Polymarket、🚀 X/xAI、✨ Gemini），请在主配置 rules 中保留独立内联规则。
+# 如需为某域名指定专用策略组（如 🚀 X/xAI、✨ Gemini），请在主配置 rules 中保留独立内联规则。
 
-# ===== 从 openclash-full-20261218-101521.yaml 迁入的自定义代理规则（2026-12-18）=====
+# ===== 从主配置 rules 迁入的自定义代理规则（2026-12-18）=====
 # 说明：以下规则原为主配置 rules 中的内联规则，统一迁入本规则集以便集中维护。
 # 灵图 API 走默认代理（原规则：DOMAIN-SUFFIX,lingtuapi.net,🚀 默认代理）。
 DOMAIN-SUFFIX,lingtuapi.net
