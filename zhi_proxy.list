@@ -1,4 +1,23 @@
-# 自定义直连
+# 自定义直连规则集
+# 引用位置：openclash-full-20261218-101521.yaml -> rules 中的 RULE-SET,proxylite_zhi,直连
+# 说明：本文件内所有条目最终统一走「直连」策略，因此只写匹配条件，不要在行尾追加策略名（如 DIRECT）。
+# 维护提示：新增直连域名/IP 直接追加到对应分组即可；修改后可用 mihomo -t 校验主配置。
+
+# ===== 从 openclash-full-20261218-101521.yaml 迁入的自定义直连规则（2026-12-18）=====
+# 说明：以下规则原为主配置 rules 中的内联规则，统一迁入本规则集以便集中维护。
+# 域名为 TikTok Shop 卖家后台，直连避免登录/接口被代理污染。
+DOMAIN-SUFFIX,seller.tiktokshopglobalselling.com
+# lingsuan API 直连，保证内部接口直连访问。
+DOMAIN-SUFFIX,api.lingsuan.si
+# 网易系域名关键词直连（配合下方网易云域名/后缀/IP 段使用）。
+DOMAIN-KEYWORD,netease
+# 含 163 的域名统一直连（网易邮箱、网易云音乐等）。
+DOMAIN-KEYWORD,163
+# 网易云音乐补充 IP 段，no-resolve 避免触发额外 DNS 解析。
+IP-CIDR,45.254.48.0/22,no-resolve
+# 固定内网/指定地址直连（原主配置未加 no-resolve，保持原有语义）。
+IP-CIDR,10.0.7.173/32
+# 注：原主配置中的 59.111.0.0/16、101.71.0.0/16、103.126.92.0/22 已在下方「网易云专杀」分组中存在，未重复添加。
 
 IP-CIDR,158.178.241.249/32
 IP-CIDR,138.2.102.29/32
@@ -148,15 +167,16 @@ PROCESS-NAME,tv.danmaku.bilibilihd
 
 
 # 网易云专杀，让它强制走物理网卡，绕过 TUN 和 Fake-IP
-DOMAIN,music.163.com,DIRECT
-DOMAIN,interface.music.163.com,DIRECT
-DOMAIN,interface3.music.163.com,DIRECT
-DOMAIN,music.126.net,DIRECT
-DOMAIN-SUFFIX,163.com,DIRECT
-DOMAIN-SUFFIX,126.net,DIRECT
-IP-CIDR,59.111.0.0/16,DIRECT,no-resolve
-IP-CIDR,101.71.0.0/16,DIRECT,no-resolve
-IP-CIDR,103.126.92.0/22,DIRECT,no-resolve
+# 说明：规则集内不能带策略名，下面条目已去除行尾 DIRECT（实际策略由主配置 RULE-SET 指定为「直连」）。
+DOMAIN,music.163.com
+DOMAIN,interface.music.163.com
+DOMAIN,interface3.music.163.com
+DOMAIN,music.126.net
+DOMAIN-SUFFIX,163.com
+DOMAIN-SUFFIX,126.net
+IP-CIDR,59.111.0.0/16,no-resolve
+IP-CIDR,101.71.0.0/16,no-resolve
+IP-CIDR,103.126.92.0/22,no-resolve
 
 # 汽水音乐
 DOMAIN-SUFFIX,qishui.com
